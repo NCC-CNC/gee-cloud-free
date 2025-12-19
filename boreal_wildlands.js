@@ -203,7 +203,7 @@ Object.keys(composites).forEach(function (year) {
       .toUint16();
 
     var folder = rootFolder + "/bw_" + year;
-    var monthStr = "070809";
+    var monthStr = "09";
     var filePrefix = "bw_" + monthStr + year + "_" + bandName;
 
     Export.image.toDrive({
@@ -234,7 +234,7 @@ Object.keys(composites).forEach(function (year) {
       fileNamePrefix: filePrefix,
       region: exportRegion,
       scale: 10,
-      crs: "EPSG:3005",
+      crs: "EPSG:26917",
       fileFormat: "GeoTIFF",
       maxPixels: 1e13,
     });
