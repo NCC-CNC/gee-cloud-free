@@ -191,55 +191,56 @@ var rootFolder = "Darkwoods";
 var rgbBands = ["B4", "B3", "B2"];
 var analyticBands = ["bai", "evi", "nbr"];
 
-// // Loop over years and export bands
-// Object.keys(composites).forEach(function(year) {
-//   var image = composites[year];
+// Loop over years and export bands
+Object.keys(composites).forEach(function (year) {
+  var image = composites[year];
 
-//   // Export RGB bands as Uint16
-//   rgbBands.forEach(function(bandName) {
-//     var singleBandImage = image.select(bandName)
-//       .unitScale(0, 0.25)       // scale reflectance to 0–0.25 for visualization
-//       .multiply(65535)          // scale to 0–65535 for Uint16
-//       .toUint16();
+  // Export RGB bands as Uint16
+  rgbBands.forEach(function (bandName) {
+    var singleBandImage = image
+      .select(bandName)
+      .unitScale(0, 0.25) // scale reflectance to 0–0.25 for visualization
+      .multiply(65535) // scale to 0–65535 for Uint16
+      .toUint16();
 
-//     var folder = rootFolder + '/dw_' + year;
-//     var monthStr = '09';
-//     var filePrefix = 'dw_' + monthStr + year + '_' + bandName;
+    var folder = rootFolder + "/dw_" + year;
+    var monthStr = "09";
+    var filePrefix = "dw_" + monthStr + year + "_" + bandName;
 
-//     Export.image.toDrive({
-//       image: singleBandImage,
-//       description: filePrefix,
-//       folder: folder,
-//       fileNamePrefix: filePrefix,
-//       region: exportRegion,
-//       scale: 10,
-//       crs: 'EPSG:3005',
-//       fileFormat: 'GeoTIFF',
-//       maxPixels: 1e13
-//     });
-//   });
+    Export.image.toDrive({
+      image: singleBandImage,
+      description: filePrefix,
+      folder: folder,
+      fileNamePrefix: filePrefix,
+      region: exportRegion,
+      scale: 10,
+      crs: "EPSG:3005",
+      fileFormat: "GeoTIFF",
+      maxPixels: 1e13,
+    });
+  });
 
-//   // Export analytical bands as float
-//   analyticBands.forEach(function(bandName) {
-//     var singleBandImage = image.select(bandName); // keep raw float values
+  // Export analytical bands as float
+  analyticBands.forEach(function (bandName) {
+    var singleBandImage = image.select(bandName); // keep raw float values
 
-//     var folder = rootFolder + '/dw_' + year;
-//     var monthStr = '09';
-//     var filePrefix = 'dw_' + monthStr + year + '_' + bandName;
+    var folder = rootFolder + "/dw_" + year;
+    var monthStr = "09";
+    var filePrefix = "dw_" + monthStr + year + "_" + bandName;
 
-//     Export.image.toDrive({
-//       image: singleBandImage,
-//       description: filePrefix,
-//       folder: folder,
-//       fileNamePrefix: filePrefix,
-//       region: exportRegion,
-//       scale: 10,
-//       crs: 'EPSG:3005',
-//       fileFormat: 'GeoTIFF',
-//       maxPixels: 1e13
-//     });
-//   });
-// });
+    Export.image.toDrive({
+      image: singleBandImage,
+      description: filePrefix,
+      folder: folder,
+      fileNamePrefix: filePrefix,
+      region: exportRegion,
+      scale: 10,
+      crs: "EPSG:3005",
+      fileFormat: "GeoTIFF",
+      maxPixels: 1e13,
+    });
+  });
+});
 
 // 8. Export AOI (Darkwoods + Next Creek buffer) as shapefile
 Export.table.toDrive({
