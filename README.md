@@ -1,7 +1,7 @@
 ## Description
-Google Earth Engine scripts for generating cloud-free Sentinel-2 imagery over an  area of interest and defined date range. Cloudy pixels are removed using the `Cloud Score+` (cs_cdf) band and reflectance bands are scaled to 0–1.
+These Google Earth Engine script generates analysis-ready, cloud-free Sentinel-2 composites for a specified area and date range. It uses Cloud Score+ to mask cloudy pixels (threshold > 0.6) and applies a pixel-wise quality mosaic to select the clearest available pixel for every cell.
 
-A pixel-wise `quality mosaic` is used to select the clearest available pixel at each location. The final composite is clipped to the AOI.
+By prioritizing the highest cloud score rather than averaging pixel values, the clearest observation for each location is selected. This approach preserves the true data values, ensuring data integrity for carbon forest monitoring. 
 
 ## Indices
 The following remote-sensing indices are generated:
@@ -11,4 +11,6 @@ The following remote-sensing indices are generated:
 3. Normalized Burn Ratio (NBR): detects vegetation loss, wildfire burn severity, or canopy disturbance.
 
 ## Download
-Red, green, and blue bands—along with all generated indices—are exported to a Google Drive folder. These outputs can then be manually downloaded for further analysis in desktop GIS, such as change detection.
+Data is exported to Google Drive in formats optimized for ArcGIS Pro:
+1. Optical Stack (Uint16): A single 6-band GeoTIFF (Blue, Green, Red, NIR, SWIR1, SWIR2) scaled to standard Sentinel integers (0–10000). This enables instant True Color, Color Infrared, and SWIR visualization in GIS.
+2. Analytic Bands (Float): Separate GeoTIFFs for BAI, EVI, and NBR, preserving exact decimal precision for scientific analysis.
