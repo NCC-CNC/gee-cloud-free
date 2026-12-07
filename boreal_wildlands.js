@@ -110,16 +110,14 @@ function getBestComposite(year, startMonth, endMonth, region) {
 }
 
 // 5. Generate composites
-var bestSept23 = getBestComposite(2023, 9, 9, aoi_geometry);
-var bestSept24 = getBestComposite(2024, 9, 9, aoi_geometry);
-var bestSept25 = getBestComposite(2025, 9, 9, aoi_geometry);
+var bestAug26 = getBestComposite(2026, 8, 8, aoi_geometry);
 
 // 6. Visualization Check
 Map.centerObject(aoi_geometry, 11);
 Map.addLayer(
-  bestSept23,
+  bestAug26,
   { bands: ["B4", "B3", "B2"], min: 0, max: 0.25, gamma: 1.3 },
-  "Sept 2023 RGB"
+  "Aug 2026 RGB"
 );
 
 // =====================================================================================
@@ -130,16 +128,14 @@ Map.addLayer(
 var rootFolder = "Boreal_Wildlands";
 var targetCRS = "EPSG:26917"; // NAD 1983, UTM Zone 17N
 var composites = {
-  2023: bestSept23,
-  2024: bestSept24,
-  2025: bestSept25,
+  2026: bestAug26,
 };
 
 // Loop over each composite and ...
 Object.keys(composites).forEach(function (year) {
   var image = composites[year];
   var folder = rootFolder + "/bw_" + year;
-  var filePrefix = "bw_09" + year;
+  var filePrefix = "bw_08" + year;
 
   // A. export optical stack as multi-band tif
   // multiply by 10000 to convert back to Uint16 (atandard sentinel-2 digital numbers)

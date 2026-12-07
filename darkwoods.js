@@ -121,15 +121,13 @@ function getBestComposite(year, startMonth, endMonth, aoi) {
     "nbr",
   ]);
 }
-// 5. Generate composites for September 2023, 2024, 2025
-var bestSept23 = getBestComposite(2023, 9, 9, darkwoods_nextcreek);
-var bestSept24 = getBestComposite(2024, 9, 9, darkwoods_nextcreek);
-var bestSept25 = getBestComposite(2025, 9, 9, darkwoods_nextcreek);
+// 5. Generate composite for September 2026
+var bestSept26 = getBestComposite(2026, 9, 9, darkwoods_nextcreek);
 
 // 6. Visualize data
 
 // BAI
-var baiScaled = bestSept25.select("bai").unitScale(21.6, 206.7); // 2nd → 98th percentile from your print
+var baiScaled = bestSept26.select("bai").unitScale(21.6, 206.7); // 2nd → 98th percentile from your print
 var baiVis = {
   bands: ["bai"],
   min: 0,
@@ -138,7 +136,7 @@ var baiVis = {
 };
 
 // NBR
-var nbrScaled = bestSept25.select("nbr").unitScale(-0.5, 0.8);
+var nbrScaled = bestSept26.select("nbr").unitScale(-0.5, 0.8);
 var nbrVis = {
   bands: ["nbr"],
   min: 0,
@@ -153,7 +151,7 @@ var nbrVis = {
 };
 
 // EVI
-var eviScaled = bestSept25.select("evi").unitScale(0, 0.8);
+var eviScaled = bestSept26.select("evi").unitScale(0, 0.8);
 var eviVis = {
   bands: ["evi"],
   min: 0,
@@ -162,13 +160,13 @@ var eviVis = {
 };
 
 // Add to map
-Map.addLayer(baiScaled, baiVis, "EVI Sept 2025");
-Map.addLayer(eviScaled, eviVis, "EVI Sept 2025");
-Map.addLayer(nbrScaled, nbrVis, "NBR Sept 2025");
+Map.addLayer(baiScaled, baiVis, "BAI Sept 2026");
+Map.addLayer(eviScaled, eviVis, "EVI Sept 2026");
+Map.addLayer(nbrScaled, nbrVis, "NBR Sept 2026");
 
-// Visualize True Color for September 2025
+// Visualize True Color for September 2026
 var rgbVis = { bands: ["B4", "B3", "B2"], min: 0.0, max: 0.25, gamma: 1.3 };
-Map.addLayer(bestSept24, rgbVis, "Sept 2025 True Color");
+Map.addLayer(bestSept26, rgbVis, "Sept 2026 True Color");
 
 // =====================================================================================
 // 7. Export bands
@@ -181,9 +179,7 @@ var bandsToExport = ["B4", "B3", "B2", "bai", "evi", "nbr"];
 
 // Define composites
 var composites = {
-  2023: bestSept23,
-  2024: bestSept24,
-  2025: bestSept25,
+  2026: bestSept26,
 };
 
 // Define root folder and bands
